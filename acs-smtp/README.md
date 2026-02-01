@@ -1,10 +1,10 @@
-# Guide: Enable Azure Communication Services (ACS) to Send `donotreply` SMTP Emails
+# Guide: Enable Azure Communication Services (ACS) to Send `DoNotReply` SMTP Emails
 
-This guide walks through how to configure **Azure Communication Services – Email** so you can send emails from a `donotreply@yourdomain.com` address using **SMTP**.
+This guide walks through how to configure **Azure Communication Services – Email** so you can send emails from a `DoNotReply@yourdomain.com` address using **SMTP**.
 
 > **Scope**
 > - Azure Communication Services (ACS) – Email
-> - Custom domain sender (`donotreply@…`)
+> - Custom domain sender (`DoNotReply@…`)
 > - SMTP relay (username/password)
 > - Suitable for applications, appliances, or services that only support SMTP
 
@@ -47,7 +47,7 @@ Once deployed, open the ACS resource.
 
 ## 4. Add and Verify a Custom Sending Domain
 
-To send email from `donotreply@yourdomain.com`, the domain must be verified.
+To send email from `DoNotReply@yourdomain.com`, the domain must be verified.
 
 ### 4.1 Add Domain
 
@@ -84,7 +84,7 @@ Once the domain is verified:
 - Any address under the domain becomes valid
 - Example sender:
   ```
-  donotreply@example.com
+  DoNotReply@example.com
   ```
 
 No mailbox creation is required—ACS handles delivery.
@@ -132,7 +132,7 @@ Use the following SMTP configuration:
 | Encryption | STARTTLS |
 | Username | A composite string: `<ACS-Resource-Name>.<App-ID>.<Tenant-ID>` |
 | Password | The client secret you created |
-| From Address | `donotreply@example.com` |
+| From Address | `DoNotReply@example.com` |
 
 - **`<ACS-Resource-Name>`**: The name of your Azure Communication Services resource.
 - **`<App-ID>`**: The Application (client) ID of your Entra ID app.
@@ -144,7 +144,7 @@ Use the following SMTP configuration:
 ### Example (Generic SMTP)
 
 ```
-From: donotreply@example.com
+From: DoNotReply@example.com
 SMTP Host: smtp.azurecomm.net
 Port: 587
 TLS: Enabled
@@ -163,7 +163,7 @@ Password: <Your-Client-Secret>
 1. Send a test email to an external address (e.g. Gmail)
 2. Verify:
    - Email is delivered
-   - Sender address shows `donotreply@yourdomain.com`
+   - Sender address shows `DoNotReply@yourdomain.com`
    - SPF/DKIM pass (check email headers)
 
 ---
@@ -206,7 +206,7 @@ You have successfully:
 - Enabled Email service
 - Verified a custom domain
 - Configured SMTP authentication
-- Sent emails from `donotreply@yourdomain.com`
+- Sent emails from `DoNotReply@yourdomain.com`
 
 This setup is ideal for applications, Open OnDemand portals, FreeIPA notifications, monitoring systems, and other infrastructure services that require SMTP-only email delivery.
 
